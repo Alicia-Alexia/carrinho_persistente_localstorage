@@ -88,6 +88,36 @@ function salvarESincronizar() {
     renderizarCarrinho();
 }
 
+function finalizarCompra() {
+    if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+    }
+
+    confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#6366f1', '#10b981', '#f59e0b']
+    });
+
+    carrinho = [];
+    salvarESincronizar();
+
+    const container = document.getElementById('itens-carrinho');
+    container.innerHTML = `
+        <div id="mensagem-sucesso" class="text-center py-10 animate-bounce">
+            <i class="fas fa-check-circle text-green-500 text-5xl mb-4"></i>
+            <h3 class="text-lg font-bold text-slate-700">Pedido Realizado!</h3>
+            <p class="text-sm text-slate-500">Obrigado por comprar na Capivara Store.</p>
+        </div>
+    `;
+
+    setTimeout(() => {
+        renderizarCarrinho();
+    }, 5000);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     renderizarProdutos();
     renderizarCarrinho();
